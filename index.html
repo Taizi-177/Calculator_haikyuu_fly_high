@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Reward Calculator - Haikyuu Fly High</title>
+
+  <!-- Arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="container">
+
+    <h1 class="titulo-principal">
+      Reward Calculator - Haikyuu Fly High
+    </h1>
+
+    <form class="formulario-calculadora">
+
+      <!-- Situação atual -->
+      <fieldset class="secao secao-situacao">
+        <legend class="titulo-secao">
+          📊 Current Situation
+        </legend>
+
+        <div class="campo">
+          <label for="diamantes-atuais">Current diamonds:</label>
+          <input 
+            type="number" 
+            id="diamantes-atuais" 
+            name="diamantesAtuais" 
+            min="0"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="tickets-supremo-atuais">Current Supreme Tickets:</label>
+          <input 
+            type="number" 
+            id="tickets-supremo-atuais" 
+            name="ticketsSupremoAtuais" 
+            min="0"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="tickets-memoria-atuais">Current Supreme Memory Tickets:</label>
+          <input 
+            type="number" 
+            id="tickets-memoria-atuais" 
+            name="ticketsMemoriaAtuais" 
+            min="0"
+          >
+        </div>
+      </fieldset>
+
+      <!-- Datas -->
+      <fieldset class="secao secao-datas">
+        <legend class="titulo-secao">
+          🗓️ Dates
+        </legend>
+
+        <div class="campo">
+          <label for="data-inicial">Start Date:</label>
+          <input 
+            type="date" 
+            id="data-inicial" 
+            name="dataInicial"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="data-chegada-personagem">Character Arrival Date:</label>
+          <input 
+            type="date" 
+            id="data-chegada-personagem" 
+            name="dataChegadaPersonagem"
+          >
+        </div>
+      </fieldset>
+
+      <!-- Objetivo -->
+      <fieldset class="secao secao-objetivo">
+        <legend class="titulo-secao">
+          🎯 Objective
+        </legend>
+
+        <div class="campo campo-com-observacao">
+          <label for="giros-supremo">
+            How many pulls do you want to do on the Supreme Recruit?
+          </label>
+
+          <input 
+            type="number" 
+            id="giros-supremo" 
+            name="girosSupremo" 
+            min="0"
+          >
+
+          <span class="observacao">
+            For Supreme Memory, 100 pulls will always be considered.
+          </span>
+        </div>
+
+        <div class="campo campo-com-observacao">
+          <label for="quantidade-banners">
+            How many banners will there be until the character's arrival?
+          </label>
+
+          <input 
+            type="number" 
+            id="quantidade-banners" 
+            name="quantidadeBanners" 
+            min="0"
+          >
+
+            <span class="observacao">
+                This is used to calculate each banner's rewards.
+            </span>
+        </div>
+      </fieldset>
+
+      <!-- Botão -->
+        <div class="area-botao">
+            <button type="button" id="botao-calcular" class="botao-calcular">
+                Calculate
+            </button>
+        </div>
+
+        <section class="secao secao-resultado" id="secao-total-obtido" style="display: none;">
+            <h2 class="titulo-resultado">Total Obtained</h2>
+
+            <p>
+                Diamonds earned:
+                <span id="resultado-diamantes">0</span>
+            </p>
+
+            <p>
+                Supreme Memory Tickets earned:
+                <span id="resultado-tickets-memoria">0</span>
+            </p>
+
+            <p>
+                Supreme Tickets earned:
+                <span id="resultado-tickets-supremo">0</span>
+            </p>
+        </section>
+
+        <section class="secao secao-total-final" id="secao-saldo-total" style="display: none;">
+            <h2 class="titulo-resultado">Total Balance until SP</h2>
+
+            <p>
+                Total Diamonds:
+                <span id="total-diamantes">0</span>
+            </p>
+
+            <p>
+                Total Supreme Memory Tickets:
+                <span id="total-tickets-memoria">0</span>
+            </p>
+
+            <p>
+                Total Supreme Tickets:
+                <span id="total-tickets-supremo">0</span>
+            </p>
+        </section>
+
+        <section class="secao secao-tickets-gastos" id="secao-tickets-gastos" style="display: none;">
+            <h2 class="titulo-resultado">Tickets Spent</h2>
+
+            <p>
+                Supreme Tickets used:
+                <span id="tickets-supremo-gastos">0</span>
+            </p>
+
+            <p>
+                Supreme Memory Tickets used:
+                <span id="tickets-memoria-gastos">0</span>
+            </p>
+        </section>
+
+        <section class="secao secao-tickets-restantes" id="secao-tickets-restantes" style="display: none;">
+            <h2 class="titulo-resultado">Remaining Tickets</h2>
+
+            <p>
+                Remaining Supreme Tickets:
+                <span id="tickets-supremo-restantes">0</span>
+            </p>
+
+            <p>
+                Remaining Memory Tickets:
+                <span id="tickets-memoria-restantes">0</span>
+            </p>
+        </section>
+
+        <section class="secao secao-compra-tickets" id="secao-compra-tickets" style="display: none;">
+            <h2>You Can Get It with Ticket Purchases</h2>
+
+            <p>
+                Missing Supreme Tickets:
+                <span id="tickets-supremo-faltantes">0</span>
+            </p>
+
+            <p>
+                Missing Supreme Memory Tickets:
+                <span id="tickets-memoria-faltantes">0</span>
+            </p>
+
+            <p>
+                Diamonds needed for Supreme Tickets:
+                <span id="diamantes-necessarios-supremo">0</span>
+            </p>
+
+            <p>
+                Diamonds needed for Supreme Memory Tickets:
+                <span id="diamantes-necessarios-memoria">0</span>
+            </p>
+
+            <p>
+                Total Diamonds needed:
+                <span id="diamantes-necessarios-tickets">0</span>
+            </p>
+
+            <p>
+                Diamonds remaining after purchase:
+                <span id="diamantes-restantes-apos-compra">0</span>
+            </p>
+        </section>
+
+        <section class="secao secao-sem-recursos" id="secao-sem-recursos" style="display: none;">
+            <h2 class="titulo-resultado">Insufficient Resources</h2>
+
+            <p>
+                You don't have enough tickets and diamonds for the desired number of pulls.
+            </p>
+
+            <p>
+                Missing Diamonds:
+                <span id="diamantes-faltantes">0</span>
+            </p>
+
+            <p>
+                Maximum possible pulls on Supreme Recruit:
+                <span id="maximo-giros-possiveis">0</span>
+            </p>
+
+            <p>
+                Maximum possible pulls on Supreme Memory:
+                <span id="maximo-giros-memoria-possiveis">0</span>
+            </p>
+        
+        </section>
+
+    </form>
+
+  </main>
+
+    <footer class="rodape">
+        <p>
+            Contact:
+            <a href="mailto:seuemail@email.com">
+                taizisilveira177@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="info.html" target="_blank">
+                More Information
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

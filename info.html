@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Calculation Information</title>
+
+ <!-- <link rel="stylesheet" href="./info.css"> -->
+    <style>
+        
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  main,
+  .container-info {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+  }
+
+  header,
+  .cabecalho-info {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  h1 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 32px;
+  }
+
+  h2 {
+    margin-top: 28px;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  section,
+  .secao-info {
+    margin-bottom: 32px;
+  }
+
+  ol {
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  .lista-letras {
+    margin-top: 10px;
+    padding-left: 28px;
+    list-style-type: lower-alpha;
+  }
+
+  .tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+  }
+
+  table,
+  .tabela-recompensas {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  th,
+  td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #eeeeee;
+    font-weight: bold;
+  }
+
+  td:first-child,
+  td:nth-child(2),
+  td:nth-child(3) {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  td:last-child {
+    min-width: 350px;
+  }
+
+  footer,
+  .rodape-info {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+  }
+
+  a {
+    color: #222;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      padding: 20px 10px;
+    }
+
+    main,
+    .container-info {
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    table {
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 8px;
+    }
+  }
+</style>
+    
+
+</head>
+
+<body>
+
+  <main class="container-info">
+
+    <header class="cabecalho-info">
+      <h1>Calculation Information</h1>
+
+      <p>
+        This page explains the information used to calculate rewards,
+        tickets, diamonds, and the site estimates.
+      </p>
+    </header>
+
+    <section class="secao-info">
+      <h2>Important Notes</h2>
+
+      <ol class="lista-info">
+        <li>
+          100 pulls on Supreme Memory Recruit are always considered.
+        </li>
+
+        <li>
+          Whenever there are tickets available to be used, they will be used first.
+          After that, the amount of diamonds needed to buy the remaining tickets
+          will be calculated.
+        </li>
+
+        <li>
+          When your resources are shown as insufficient, it means you will not be able
+          to get the character and their memory with the desired number of pulls.
+          Because of that, always check the maximum number of pulls on Supreme Recruit,
+          since you may still be able to get the character, but not their memory.
+        </li>
+
+        <li>
+          If your resources are insufficient, try entering a lower number of desired pulls
+          on Supreme Recruit. You may simply not be able to pull enough to get the character
+          more than once.
+        </li>
+
+        <li>
+          For the reward calculations until the SP date, the following events and rewards
+          are not considered:
+
+          <ol class="lista-letras">
+            <li>
+              Rewards received through the mailbox for character birthdays
+              or server maintenance compensation.
+            </li>
+
+            <li>
+              “Let’s Go! Treasure Hunt on the Beach!” event.
+            </li>
+
+            <li>
+              Diamonds and Supreme Memory Tickets obtained through daily check-in.
+            </li>
+
+            <li>
+              Diamonds obtained from the Daily Comfort Pact.
+            </li>
+
+            <li>
+              Diamonds obtained from the pass.
+            </li>
+
+            <li>
+              Diamonds obtained from the Joint Trainer Competition.
+            </li>
+
+            <li>
+              Diamonds obtained from Training Camp or Improvement Camp.
+            </li>
+
+            <li>
+              Diamonds obtained from stories.
+            </li>
+
+            <li>
+              Diamonds obtained from achievements in the Gallery and Path to Honor.
+            </li>
+
+            <li>
+              Diamonds obtained from Champion Trial.
+            </li>
+          </ol>
+        </li>
+
+        <li>
+          Only the following information was used:
+        </li>
+      </ol>
+    </section>
+
+    <section class="secao-info">
+      <h2>Reward Table Considered</h2>
+
+      <div class="tabela-container">
+        <table class="tabela-recompensas">
+          <thead>
+            <tr>
+              <th>Diamonds</th>
+              <th>Supreme Memory Tickets</th>
+              <th>Supreme Tickets</th>
+              <th>Reward Type</th>
+              <th>Reward Description</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>280</td>
+              <td>12</td>
+              <td>5</td>
+              <td>Monthly</td>
+              <td>Triple Match season rank, when reaching the highest rank, plus buying all SP and memory tickets available in the shop.</td>
+            </tr>
+
+            <tr>
+              <td>60</td>
+              <td>1</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Weekly challenge reward in Triple Match, after playing 15 matches during the week.</td>
+            </tr>
+
+            <tr>
+              <td>520</td>
+              <td>5</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Specialty Trial, available only on Inferno difficulty, considering reaching 1,500,000 points.</td>
+            </tr>
+
+            <tr>
+              <td>350</td>
+              <td>17</td>
+              <td>5</td>
+              <td>Monthly</td>
+              <td>Maximum Challenge season rank, when reaching the highest rank, plus buying all SP and memory tickets available in the shop.</td>
+            </tr>
+
+            <tr>
+              <td>10</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Daily</td>
+              <td>Daily challenge ranking, the small amount of daily diamonds received in the mailbox based on your Maximum Challenge ranking.</td>
+            </tr>
+
+            <tr>
+              <td>15</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Daily</td>
+              <td>Daily challenge reward, earned by playing 3 Maximum Challenge matches.</td>
+            </tr>
+
+            <tr>
+              <td>480</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Every 2 weeks</td>
+              <td>Reward from the 3V3 match sequence.</td>
+            </tr>
+
+            <tr>
+              <td>640</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Every 2 weeks</td>
+              <td>Reward from the 2V2 match sequence.</td>
+            </tr>
+
+            <tr>
+              <td>0</td>
+              <td>5</td>
+              <td>0</td>
+              <td>Monthly</td>
+              <td>Reward from buying items in the match sequence shop.</td>
+            </tr>
+
+            <tr>
+              <td>50</td>
+              <td>1</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Weekly request goal, completed after delivering 15 requests in the garden during the week.</td>
+            </tr>
+
+            <tr>
+              <td>150</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Earned in casual games after reaching a total of 4,200 accumulated points.</td>
+            </tr>
+
+            <tr>
+              <td>10</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Daily</td>
+              <td>Daily quiz.</td>
+            </tr>
+
+            <tr>
+              <td>450</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Symbolic amount used as the weekly reward for completing exercises.</td>
+            </tr>
+
+            <tr>
+              <td>80</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Daily</td>
+              <td>Training program, the 4 daily missions completed to earn diamonds.</td>
+            </tr>
+
+            <tr>
+              <td>60</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Daily</td>
+              <td>Reward after reaching 100 points in daily missions.</td>
+            </tr>
+
+            <tr>
+              <td>100</td>
+              <td>1</td>
+              <td>0</td>
+              <td>Monthly</td>
+              <td>Reward after reaching 150 points in the weekly mission.</td>
+            </tr>
+
+            <tr>
+              <td>120</td>
+              <td>0</td>
+              <td>0</td>
+              <td>Weekly</td>
+              <td>Login bonus available on the weekend.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao-info">
+      <h2>Values Used for Ticket Purchases</h2>
+
+      <p>
+        To complete the pulls, the site considers that tickets can also be bought
+        using diamonds.
+      </p>
+
+      <ul>
+        <li>1 Supreme Ticket costs 150 diamonds.</li>
+        <li>1 Supreme Memory Ticket costs 100 diamonds.</li>
+        <li>The purchase priority is always the Supreme Ticket.</li>
+        <li>Supreme Memory is calculated afterward, using the remaining diamonds.</li>
+      </ul>
+    </section>
+
+    <section class="secao-info">
+      <h2>Notice</h2>
+
+      <p>
+        The results are only an estimate. If the game changes rewards,
+        events, shops, or values, the calculations may also change.
+      </p>
+    </section>
+
+    <footer class="rodape-info">
+      <p>
+        <a href="index.html">Back to the calculator</a>
+      </p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
